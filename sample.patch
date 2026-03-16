@@ -1,0 +1,17 @@
+diff --git a/src/main/java/com/example/Calculator.java b/src/main/java/com/example/Calculator.java
+index e69de29..4b825dc 100644
+--- a/src/main/java/com/example/Calculator.java
++++ b/src/main/java/com/example/Calculator.java
+@@ -10,7 +10,12 @@ public class Calculator {
+
+     public int add(int a, int b) {
+-        return a + b;
++        // Added logging for debugging
++        System.out.println("Adding numbers: " + a + " and " + b);
++        int result = a + b;
++
++        // returning calculated result
++        return result;
+     }
+
+ }

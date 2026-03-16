@@ -1,0 +1,29 @@
+diff --git a/src/main/java/com/bank/service/PaymentService.java b/src/main/java/com/bank/service/PaymentService.java
+index 3ac1234..7bd9876 100644
+--- a/src/main/java/com/bank/service/PaymentService.java
++++ b/src/main/java/com/bank/service/PaymentService.java
+@@ -22,10 +22,18 @@ public class PaymentService {
+
+     public boolean processPayment(double amount, String accountId) {
+
+-        if(amount <= 0){
+-            return false;
+-        }
+-
+-        return paymentGateway.charge(accountId, amount);
++        // Validate payment amount
++        if (amount <= 0) {
++            throw new IllegalArgumentException("Amount must be greater than zero");
++        }
++
++        // Log payment request
++        System.out.println("Processing payment for account: " + accountId);
++
++        boolean status = paymentGateway.charge(accountId, amount);
++
++        // Log result
++        System.out.println("Payment status: " + status);
++
++        return status;
+     }
+ }
