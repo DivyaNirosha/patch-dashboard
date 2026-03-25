@@ -1,12 +1,14 @@
-from dotenv import load_dotenv
-from langchain_openai import ChatOpenAI
-from dotenv import load_dotenv
 import os
+from langchain_openai import ChatOpenAI
 
-load_dotenv()
-print(os.getenv("OPENAI_API_KEY"))
+# Get API key from environment (Render / Streamlit secrets)
+openai_api_key = os.getenv("OPENAI_API_KEY")
 
-llm = ChatOpenAI(model="gpt-4o-mini")
+# Initialize LLM with explicit key
+llm = ChatOpenAI(
+    model="gpt-4o-mini",
+    openai_api_key=openai_api_key
+)
 
 def analyze_patch(patch_text):
 
